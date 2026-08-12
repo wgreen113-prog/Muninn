@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muninn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --void:    #080A0F;
+      --surface: #141820;
+      --border:  #1E2430;
+      --raven:   #6B7FFF;
+      --danger:  #FF4444;
+      --warn:    #FFB344;
+      --safe:    #44FF88;
+      --text:    #E8ECF4;
+      --dim:     #8892A4;
+      --faint:   #4A5568;
+    }
+    body {
+      width: 320px;
+      background: var(--void);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo { font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.15em; }
+    .tagline { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--raven); letter-spacing: 0.1em; }
+
+    /* ── Status rows ── */
+    .status { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 7px; }
+    .row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--faint); }
+    .dot-green { background: var(--safe);  box-shadow: 0 0 5px var(--safe); }
+    .dot-red   { background: var(--danger); }
+    .dot-yellow { background: var(--warn); }
+    .row-label { color: var(--dim); font-size: 12px; }
+    .row-value { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+    /* ── Quick domain check ── */
+    .section { padding: 14px 16px; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+      color: var(--faint); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .input-row { display: flex; gap: 7px; }
+    input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+      padding: 7px 10px; color: var(--text); font-size: 12px;
+      font-family: 'JetBrains Mono', monospace; outline: none;
+    }
+    input:focus { border-color: var(--raven); }
+    input::placeholder { color: var(--faint); }
+    button {
+      background: var(--raven); color: #fff; border: none; border-radius: 4px;
+      padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    button:hover { background: #5A6FEF; }
+    button:active { transform: scale(0.97); }
+
+    /* ── Result box ── */
+    .result { margin-top: 9px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; display: none; }
+    .result.show { display: block; }
+    .pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; padding: 2px 7px; border-radius: 3px; margin-bottom: 7px;
+    }
+    .pill-safe   { background: #44FF8818; color: var(--safe);   border: 1px solid #44FF8840; }
+    .pill-warn   { background: #FFB34418; color: var(--warn);   border: 1px solid #FFB34440; }
+    .pill-danger { background: #FF444418; color: var(--danger); border: 1px solid #FF444440; }
+    .result-text { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+    /* ── Threat memory ── */
+    .stats-grid { display: flex; gap: 8px; margin-top: 4px; }
+    .stat-tile {
+      flex: 1; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 5px; padding: 9px 8px; text-align: center;
+    }
+    .stat-num { font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 900; color: var(--raven); line-height: 1; }
+    .stat-cap { font-size: 9px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+    .threat-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+    .threat-row { display: flex; align-items: center; gap: 7px; font-size: 11.5px; }
+    .threat-brand { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .threat-meta { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--faint); flex-shrink: 0; }
+    .tpill { font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 1px 5px; border-radius: 3px; flex-shrink: 0; }
+    .empty-note { font-size: 11px; color: var(--faint); line-height: 1.5; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 9px 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span style="font-size:1.3rem;">🐦</span>
+    <div>
+      <div class="logo">MUNINN</div>
+      <div class="tagline">IT NEVER FORGETS</div>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="row">
+      <div class="dot" id="api-dot"></div>
+      <span class="row-label">Engine</span>
+      <span class="row-value" id="api-val">Checking…</span>
+    </div>
+    <div class="row">
+      <div class="dot" id="gmail-dot"></div>
+      <span class="row-label">Gmail</span>
+      <span class="row-value" id="gmail-val">—</span>
+    </div>
+  </div>
+
+  <div class="section" style="padding-bottom:0;">
+    <div class="section-label">Muninn Remembers</div>
+    <div class="stats-grid">
+      <div class="stat-tile">
+        <div class="stat-num" id="stat-campaigns">—</div>
+        <div class="stat-cap">Campaigns</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="stat-sightings">—</div>
+        <div class="stat-cap">Sightings</div>
+      </div>
+    </div>
+    <div class="threat-list" id="threat-list"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Quick Domain Check</div>
+    <div class="input-row">
+      <input type="text" id="domain-in" placeholder="e.g. thefucoidan.com" />
+      <button id="check-btn">Check</button>
+    </div>
+    <div class="result" id="result">
+      <div class="pill" id="pill">—</div>
+      <div class="result-text" id="result-text">—</div>
+    </div>
+  </div>
+
+  <div class="section" style="border-top:1px solid var(--border);">
+    <div class="section-label">Premium — AI Deep Scan</div>
+    <div class="row" style="margin-bottom:9px;">
+      <div class="dot" id="premium-dot"></div>
+      <span class="row-label" id="premium-label">Free tier</span>
+      <span class="row-value" id="premium-value">—</span>
+    </div>
+    <div class="input-row" id="license-input-row">
+      <input type="text" id="license-in" placeholder="MUNINN-XXXX-XXXX-XXXX" />
+      <button id="activate-btn">Activate</button>
+    </div>
+    <div class="result-text" id="license-error" style="display:none;color:var(--danger);margin-top:6px;"></div>
+    <div style="margin-top:9px;">
+      <a href="#" id="get-premium-link" style="color:var(--raven);font-size:11px;text-decoration:none;">Get Premium — R99 once, no subscription →</a>
+    </div>
+  </div>
+
+  <footer>🐦 Muninn v1.0 — Built in Johannesburg</footer>
+
+  <!-- On-device engine (same bundle the content script uses) -->
+  <script src="config.js"></script>
+  <script src="engine/data.js"></script>
+  <script src="engine/muninn-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

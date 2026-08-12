@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Muninn — Email Threat Detection",
+  "version": "1.0.0",
+  "description": "AI-powered email threat detection. It Never Forgets.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://localhost:3001/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["config.js", "engine/data.js", "engine/muninn-engine.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Muninn — It Never Forgets",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

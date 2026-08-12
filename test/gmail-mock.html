@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muninn — Gmail Extraction Harness</title>
+  <style>
+    body { background:#080A0F; color:#E8ECF4; font-family:-apple-system,'Segoe UI',sans-serif; padding:24px; line-height:1.5; }
+    h1 { font-size:1.1rem; }
+    .case { border:1px solid #1E2430; border-radius:6px; padding:12px 14px; margin:10px 0; }
+    .pass { border-left:3px solid #44FF88; }
+    .fail { border-left:3px solid #FF4444; }
+    .tag { font-family:monospace; font-size:11px; padding:1px 7px; border-radius:3px; }
+    .tag-pass { background:#44FF8818; color:#44FF88; }
+    .tag-fail { background:#FF444418; color:#FF4444; }
+    pre { font-family:monospace; font-size:11px; color:#8892A4; white-space:pre-wrap; margin-top:6px; }
+    #summary { font-family:monospace; margin-top:16px; font-size:14px; }
+  </style>
+</head>
+<body>
+  <h1>🐦‍⬛ Muninn — Gmail DOM extraction harness</h1>
+  <p style="color:#8892A4;font-size:13px;">Runs the real <code>content.js</code> extraction against mock Gmail markup (classic + fallback variants). No live Gmail needed.</p>
+  <div id="results"></div>
+  <div id="summary">Loading content.js…</div>
+
+  <!-- The real extension content script. IS_GMAIL guard stops it auto-running here. -->
+  <script src="/ext/content.js"></script>
+  <script>
+    function el(html) { const d = document.createElement('div'); d.innerHTML = html; return d; }
+
+    // Each case: a mock DOM root + expected extracted fields (or null).
+    const CASES = [
+      {
+        name: 'Classic Gmail (h2.hP / .gD[email] / .a3s.aiL)',
+        root: el(`
+          <h2 class="hP">Your parcel requires customs clearance</h2>
+          <span class="gD" email="support@courierit-tracking.thefucoidan.com" name="CourierIT Tracking">CourierIT Tracking</span>
+          <div class="a3s aiL">Dear Customer, confirm your ID number and password.</div>`),
+        expect: { email: 'support@courierit-tracking.thefucoidan.com', name: 'CourierIT Tracking', subjectHas: 'customs clearance', bodyHas: 'confirm your ID' },
+      },
+      {
+        name: 'Fallback markup (role=main h2 / hovercard-id / .ii.gt)',
+        root: el(`
+          <div role="main"><h2>Account suspended notice</h2></div>
+          <span data-hovercard-id="alerts@nedbank-secure.xyz" name="Nedbank Secure">Nedbank Secure</span>
+          <div class="ii gt"><div dir="ltr">Confirm your PIN and password immediately.</div></div>`),
+        expect: { email: 'alerts@nedbank-secure.xyz', name: 'Nedbank Secure', subjectHas: 'suspended', bodyHas: 'PIN and password' },
+      },
+      {
+        name: 'mailto fallback for sender',
+        root: el(`
+          <h2 class="hP">Verify your account</h2>
+          <a href="mailto:noreply@account-update.info">Account Team</a>
+          <div class="a3s">Please verify your account to continue.</div>`),
+        expect: { email: 'noreply@account-update.info', subjectHas: 'Verify', bodyHas: 'verify your account' },
+      },
+      {
+        name: 'Regex-from-text fallback (no attributes)',
+        root: el(`
+          <h2 class="hP">Invoice attached</h2>
+          <div class="gD">From: billing &lt;billing@vendor-pay.online&gt;</div>
+          <div class="a3s">Please settle the attached invoice.</div>`),
+        expect: { email: 'billing@vendor-pay.online', subjectHas: 'Invoice', bodyHas: 'settle' },
+      },
+      {
+        name: 'Inbox list view (no open email) → null',
+        root: el(`<div class="inbox-list"><div class="row">some subject preview</div></div>`),
+        expect: null,
+      },
+    ];
+
+    function run() {
+      const M = window.__muninn;
+      const results = document.getElementById('results');
+      let passed = 0;
+      const detail = [];
+
+      if (!M || typeof M.readEmail !== 'function') {
+        document.getElementById('summary').textContent = '✗ content.js did not expose window.__muninn — load failed.';
+        window.__mockResults = { error: 'no __muninn', passed: 0, total: CASES.length };
+        return;
+      }
+
+      for (const c of CASES) {
+        const got = M.readEmail(c.root);
+        let ok, why = '';
+
+        if (c.expect === null) {
+          ok = (got === null);
+          why = ok ? 'correctly returned null' : `expected null, got ${JSON.stringify(got)}`;
+        } else if (!got) {
+          ok = false; why = 'expected an extraction, got null';
+        } else {
+          const checks = [];
+          if (c.expect.email)    checks.push([got.from.includes(c.expect.email), `from contains ${c.expect.email}`]);
+          if (c.expect.name)     checks.push([got.from.includes(c.expect.name), `from contains ${c.expect.name}`]);
+          if (c.expect.subjectHas) checks.push([got.subject.includes(c.expect.subjectHas), `subject ~ "${c.expect.subjectHas}"`]);
+          if (c.expect.bodyHas)  checks.push([got.body.includes(c.expect.bodyHas), `body ~ "${c.expect.bodyHas}"`]);
+          ok = checks.every(([p]) => p);
+          why = checks.map(([p, d]) => `${p ? '✓' : '✗'} ${d}`).join('  ');
+        }
+
+        if (ok) passed++;
+        detail.push({ name: c.name, ok, why, got });
+        results.appendChild(el(
+          `<div class="case ${ok ? 'pass' : 'fail'}">
+            <span class="tag ${ok ? 'tag-pass' : 'tag-fail'}">${ok ? 'PASS' : 'FAIL'}</span>
+            <strong style="margin-left:8px;">${c.name}</strong>
+            <pre>${why}${got ? '\n→ ' + JSON.stringify(got) : ''}</pre>
+          </div>`));
+      }
+
+      const all = passed === CASES.length;
+      document.getElementById('summary').innerHTML =
+        `<span style="color:${all ? '#44FF88' : '#FF4444'}">${passed}/${CASES.length} extraction cases passed ${all ? '✓' : ''}</span>`;
+      window.__mockResults = { passed, total: CASES.length, detail };
+    }
+
+    // content.js loads synchronously via the script tag above; run on next tick.
+    window.addEventListener('DOMContentLoaded', () => setTimeout(run, 50));
+  </script>
+</body>
+</html>

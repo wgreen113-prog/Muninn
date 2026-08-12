@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muninn — Get Premium</title>
+  <style>
+    :root {
+      --void: #080A0F;
+      --surface: #141820;
+      --border: #1E2430;
+      --raven: #6B7FFF;
+      --danger: #FF4444;
+      --safe: #44FF88;
+      --text: #E8ECF4;
+      --dim: #8892A4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--void);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .logo { font-size: 1.8rem; margin-bottom: 4px; }
+    h1 {
+      font-size: 1.3rem;
+      background: linear-gradient(90deg, var(--raven), var(--safe));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .tag { color: var(--dim); font-size: 0.85rem; margin-bottom: 22px; }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 18px 0 4px;
+    }
+    .price-note { color: var(--dim); font-size: 0.82rem; margin-bottom: 22px; }
+    .features { list-style: none; margin-bottom: 24px; }
+    .features li {
+      display: flex; align-items: flex-start; gap: 9px;
+      color: var(--text); font-size: 0.9rem; margin-bottom: 9px; line-height: 1.4;
+    }
+    .features li::before { content: "✓"; color: var(--safe); font-weight: 700; flex-shrink: 0; }
+    label { display: block; font-size: 0.82rem; color: var(--dim); margin-bottom: 6px; }
+    input {
+      width: 100%;
+      background: var(--void);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--raven); }
+    button {
+      width: 100%;
+      background: var(--raven);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #5A6FEF; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error { color: var(--danger); font-size: 0.82rem; margin-top: 10px; display: none; }
+    .fineprint { color: var(--dim); font-size: 0.72rem; margin-top: 16px; text-align: center; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🐦</div>
+    <h1>Muninn Premium</h1>
+    <div class="tag">AI Deep Scan — one-time fee, no subscription</div>
+
+    <div class="price" id="price">R99</div>
+    <div class="price-note">Once. Not R99/month. Never expires.</div>
+
+    <ul class="features">
+      <li>150 AI-powered deep scans every month, for as long as you use Muninn</li>
+      <li>Claude-analysed plain-language verdicts on top of the free on-device engine</li>
+      <li>You choose which emails get a deep scan — never automatic, never silent</li>
+      <li>The free engine (unlimited, on-device, zero data leaves your machine) keeps working exactly as before</li>
+    </ul>
+
+    <label for="email">Email (your license key gets tied to this)</label>
+    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+    <button id="pay-btn">Pay once — get my license key</button>
+    <div class="error" id="error"></div>
+
+    <div class="fineprint">Payments processed securely by Paystack. Muninn never sees or stores your card details.</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('pay-btn');
+    const emailInput = document.getElementById('email');
+    const errorEl = document.getElementById('error');
+
+    btn.addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      errorEl.style.display = 'none';
+      if (!email || !email.includes('@')) {
+        errorEl.textContent = 'Enter a valid email first.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Redirecting to secure checkout…';
+
+      try {
+        const res = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Checkout failed');
+        window.location.href = data.authorization_url;
+      } catch (err) {
+        errorEl.textContent = err.message;
+        errorEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Pay once — get my license key';
+      }
+    });
+
+    emailInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') btn.click(); });
+  </script>
+</body>
+</html>

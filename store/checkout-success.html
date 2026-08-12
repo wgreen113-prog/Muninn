@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muninn — Payment Successful</title>
+  <style>
+    :root {
+      --void: #080A0F;
+      --surface: #141820;
+      --border: #1E2430;
+      --raven: #6B7FFF;
+      --danger: #FF4444;
+      --safe: #44FF88;
+      --text: #E8ECF4;
+      --dim: #8892A4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--void);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+    .icon { font-size: 2rem; margin-bottom: 10px; }
+    h1 { font-size: 1.3rem; margin-bottom: 8px; }
+    .sub { color: var(--dim); font-size: 0.88rem; margin-bottom: 24px; line-height: 1.5; }
+    .key-box {
+      background: var(--void);
+      border: 1px solid var(--raven);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--safe);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+    button {
+      background: var(--raven);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    button:hover { background: #5A6FEF; }
+    .steps { text-align: left; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .steps li { color: var(--dim); font-size: 0.85rem; margin-left: 18px; margin-bottom: 8px; line-height: 1.5; }
+    .spinner-note { color: var(--dim); font-size: 0.9rem; }
+    .error-note { color: var(--danger); font-size: 0.88rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="icon">⏳</div>
+    <h1>Confirming your payment…</h1>
+    <div class="spinner-note" id="status-text">This usually takes a few seconds.</div>
+  </div>
+
+  <script>
+    function getParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    const reference = getParam('reference') || getParam('trxref');
+    const card = document.getElementById('card');
+
+    function renderIssued(licenseKey) {
+      card.innerHTML = `
+        <div class="icon">🐦</div>
+        <h1>You're on Premium</h1>
+        <div class="sub">Copy this license key and paste it into the Muninn extension popup.</div>
+        <div class="key-box" id="key-box">${licenseKey}</div>
+        <button id="copy-btn">Copy key</button>
+        <ol class="steps">
+          <li>Open Gmail with the Muninn extension installed.</li>
+          <li>Click the Muninn icon in your toolbar.</li>
+          <li>Paste the key into the "Premium" section and hit Activate.</li>
+        </ol>
+      `;
+      document.getElementById('copy-btn').addEventListener('click', () => {
+        navigator.clipboard.writeText(licenseKey);
+        const b = document.getElementById('copy-btn');
+        b.textContent = 'Copied ✓';
+        setTimeout(() => { b.textContent = 'Copy key'; }, 1500);
+      });
+    }
+
+    function renderError(msg) {
+      card.innerHTML = `
+        <div class="icon">⚠</div>
+        <h1>Couldn't confirm payment</h1>
+        <div class="error-note">${msg}</div>
+      `;
+    }
+
+    async function poll(attempt) {
+      if (!reference) return renderError('No payment reference found in the URL.');
+      if (attempt > 15) return renderError('Still pending after a while — if you were charged, contact support with this reference: ' + reference);
+
+      try {
+        const res = await fetch(`/api/checkout/status/${encodeURIComponent(reference)}`);
+        const data = await res.json();
+        if (data.status === 'issued') return renderIssued(data.licenseKey);
+        setTimeout(() => poll(attempt + 1), 2000);
+      } catch {
+        setTimeout(() => poll(attempt + 1), 2000);
+      }
+    }
+
+    poll(0);
+  </script>
+</body>
+</html>

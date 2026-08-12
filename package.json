@@ -1,0 +1,26 @@
+{
+  "name": "muninn",
+  "version": "1.0.0",
+  "description": "AI-powered email threat detection — It Never Forgets",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "test": "node test/test-courierit-phish.js",
+    "test:domain": "node test/test-domain-verifier.js",
+    "test:heuristic": "node test/test-heuristic.js",
+    "test:threats": "node test/test-threat-log.js",
+    "test:claude": "node test/test-claude-path.js",
+    "test:scams": "node test/test-scam-matcher.js",
+    "test:engine": "node extension/engine/test-engine.js",
+    "test:licensing": "node test/test-licensing.js",
+    "build:engine-data": "node extension/engine/build-data.js",
+    "test:all": "node test/test-domain-verifier.js && node test/test-heuristic.js && node test/test-scam-matcher.js && node test/test-threat-log.js && node test/test-claude-path.js && node test/test-courierit-phish.js && node extension/engine/test-engine.js && node test/test-licensing.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "whois": "^2.13.6"
+  }
+}

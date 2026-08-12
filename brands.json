@@ -1,0 +1,274 @@
+{
+  "brands": [
+    {
+      "name": "FNB",
+      "category": "banking",
+      "legitimateDomains": ["fnb.co.za", "fnbonline.co.za", "firstrand.co.za"],
+      "keywords": ["fnb", "firstnational", "firstrand", "first national bank"]
+    },
+    {
+      "name": "Standard Bank",
+      "category": "banking",
+      "legitimateDomains": ["standardbank.co.za", "sbic.co.za"],
+      "keywords": ["standardbank", "standard bank", "sbsa"]
+    },
+    {
+      "name": "Absa",
+      "category": "banking",
+      "legitimateDomains": ["absa.co.za"],
+      "keywords": ["absa", "absabank"]
+    },
+    {
+      "name": "Nedbank",
+      "category": "banking",
+      "legitimateDomains": ["nedbank.co.za"],
+      "keywords": ["nedbank", "ned bank"]
+    },
+    {
+      "name": "Capitec",
+      "category": "banking",
+      "legitimateDomains": ["capitecbank.co.za", "capitec.co.za"],
+      "keywords": ["capitec", "capitecbank"]
+    },
+    {
+      "name": "Discovery Bank",
+      "category": "banking",
+      "legitimateDomains": ["discovery.co.za", "discovery.com"],
+      "keywords": ["discovery", "discoverybank", "discovery bank", "discovery health"]
+    },
+    {
+      "name": "CourierIT",
+      "category": "logistics",
+      "legitimateDomains": ["courierit.co.za"],
+      "keywords": ["courierit", "courier it", "courier-it"]
+    },
+    {
+      "name": "The Courier Guy",
+      "category": "logistics",
+      "legitimateDomains": ["thecourierguy.co.za"],
+      "keywords": ["thecourierguy", "courierguy", "courier guy", "tcg"]
+    },
+    {
+      "name": "DHL",
+      "category": "logistics",
+      "legitimateDomains": ["dhl.co.za", "dhl.com"],
+      "keywords": ["dhl", "dhlexpress", "dhl express"]
+    },
+    {
+      "name": "PostNet",
+      "category": "logistics",
+      "legitimateDomains": ["postnet.co.za"],
+      "keywords": ["postnet"]
+    },
+    {
+      "name": "Pargo",
+      "category": "logistics",
+      "legitimateDomains": ["pargo.co.za"],
+      "keywords": ["pargo"]
+    },
+    {
+      "name": "Takealot",
+      "category": "retail",
+      "legitimateDomains": ["takealot.com"],
+      "keywords": ["takealot"]
+    },
+    {
+      "name": "SARS",
+      "category": "government",
+      "legitimateDomains": ["sars.gov.za"],
+      "keywords": ["sars", "revenue service", "south african revenue", "efiling"]
+    },
+    {
+      "name": "Home Affairs",
+      "category": "government",
+      "legitimateDomains": ["dha.gov.za", "homeaffairs.gov.za"],
+      "keywords": ["homeaffairs", "home affairs", "dha"]
+    },
+    {
+      "name": "MTN",
+      "category": "telecoms",
+      "legitimateDomains": ["mtn.co.za", "mtn.com"],
+      "keywords": ["mtn"]
+    },
+    {
+      "name": "Vodacom",
+      "category": "telecoms",
+      "legitimateDomains": ["vodacom.co.za", "vodacom.com"],
+      "keywords": ["vodacom"]
+    },
+    {
+      "name": "Cell C",
+      "category": "telecoms",
+      "legitimateDomains": ["cellc.co.za"],
+      "keywords": ["cellc", "cell c"]
+    },
+    {
+      "name": "Telkom",
+      "category": "telecoms",
+      "legitimateDomains": ["telkom.co.za"],
+      "keywords": ["telkom"]
+    },
+    {
+      "name": "OUTsurance",
+      "category": "insurance",
+      "legitimateDomains": ["outsurance.co.za"],
+      "keywords": ["outsurance", "out surance"]
+    },
+    {
+      "name": "Old Mutual",
+      "category": "insurance",
+      "legitimateDomains": ["oldmutual.com", "oldmutual.co.za"],
+      "keywords": ["oldmutual", "old mutual"]
+    },
+    {
+      "name": "Luno",
+      "category": "crypto",
+      "legitimateDomains": ["luno.com"],
+      "keywords": ["luno"]
+    },
+    {
+      "name": "VALR",
+      "category": "crypto",
+      "legitimateDomains": ["valr.com"],
+      "keywords": ["valr"]
+    },
+    {
+      "name": "Easy Equities",
+      "category": "crypto",
+      "legitimateDomains": ["easyequities.co.za"],
+      "keywords": ["easyequities", "easy equities"]
+    },
+    {
+      "name": "SASSA",
+      "category": "government",
+      "legitimateDomains": ["sassa.gov.za", "srd.sassa.gov.za"],
+      "keywords": ["sassa", "social grant", "srd grant", "r350 grant", "social relief"]
+    },
+    {
+      "name": "NSFAS",
+      "category": "government",
+      "legitimateDomains": ["nsfas.org.za"],
+      "keywords": ["nsfas", "student funding", "student allowance"]
+    },
+    {
+      "name": "Department of Labour",
+      "category": "government",
+      "legitimateDomains": ["labour.gov.za"],
+      "keywords": ["department of labour", "uif", "ufiling", "unemployment fund"]
+    },
+    {
+      "name": "CIPC",
+      "category": "government",
+      "legitimateDomains": ["cipc.co.za"],
+      "keywords": ["cipc", "companies and intellectual property"]
+    },
+    {
+      "name": "TymeBank",
+      "category": "banking",
+      "legitimateDomains": ["tymebank.co.za"],
+      "keywords": ["tymebank", "tyme bank"]
+    },
+    {
+      "name": "African Bank",
+      "category": "banking",
+      "legitimateDomains": ["africanbank.co.za"],
+      "keywords": ["africanbank", "african bank"]
+    },
+    {
+      "name": "Investec",
+      "category": "banking",
+      "legitimateDomains": ["investec.com", "investec.co.za"],
+      "keywords": ["investec"]
+    },
+    {
+      "name": "Postbank",
+      "category": "banking",
+      "legitimateDomains": ["postbank.co.za"],
+      "keywords": ["postbank", "post bank", "sapo postbank"]
+    },
+    {
+      "name": "Woolworths",
+      "category": "retail",
+      "legitimateDomains": ["woolworths.co.za"],
+      "keywords": ["woolworths", "woolies"]
+    },
+    {
+      "name": "Checkers",
+      "category": "retail",
+      "legitimateDomains": ["checkers.co.za", "shoprite.co.za", "sixty60.co.za"],
+      "keywords": ["checkers", "shoprite", "sixty60"]
+    },
+    {
+      "name": "Pick n Pay",
+      "category": "retail",
+      "legitimateDomains": ["pnp.co.za", "picknpay.co.za"],
+      "keywords": ["pick n pay", "picknpay", "pnp", "smart shopper"]
+    },
+    {
+      "name": "Makro",
+      "category": "retail",
+      "legitimateDomains": ["makro.co.za"],
+      "keywords": ["makro"]
+    },
+    {
+      "name": "Clicks",
+      "category": "retail",
+      "legitimateDomains": ["clicks.co.za"],
+      "keywords": ["clicks", "clicks clubcard"]
+    },
+    {
+      "name": "MultiChoice DStv",
+      "category": "media",
+      "legitimateDomains": ["dstv.com", "multichoice.co.za", "dstv.co.za"],
+      "keywords": ["dstv", "multichoice", "showmax"]
+    },
+    {
+      "name": "Eskom",
+      "category": "utilities",
+      "legitimateDomains": ["eskom.co.za"],
+      "keywords": ["eskom", "loadshedding"]
+    },
+    {
+      "name": "Netflix",
+      "category": "media",
+      "legitimateDomains": ["netflix.com"],
+      "keywords": ["netflix"]
+    },
+    {
+      "name": "PayFast",
+      "category": "payments",
+      "legitimateDomains": ["payfast.co.za", "payfast.io"],
+      "keywords": ["payfast"]
+    },
+    {
+      "name": "Yoco",
+      "category": "payments",
+      "legitimateDomains": ["yoco.com", "yoco.co.za"],
+      "keywords": ["yoco"]
+    },
+    {
+      "name": "Ozow",
+      "category": "payments",
+      "legitimateDomains": ["ozow.com"],
+      "keywords": ["ozow"]
+    },
+    {
+      "name": "Momentum",
+      "category": "insurance",
+      "legitimateDomains": ["momentum.co.za"],
+      "keywords": ["momentum"]
+    },
+    {
+      "name": "Sanlam",
+      "category": "insurance",
+      "legitimateDomains": ["sanlam.co.za", "sanlam.com"],
+      "keywords": ["sanlam"]
+    },
+    {
+      "name": "Liberty",
+      "category": "insurance",
+      "legitimateDomains": ["liberty.co.za"],
+      "keywords": ["liberty life", "liberty"]
+    }
+  ]
+}

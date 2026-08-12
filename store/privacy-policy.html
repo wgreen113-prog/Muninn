@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muninn — Privacy Policy</title>
+  <style>
+    :root {
+      --void: #080A0F;
+      --surface: #141820;
+      --border: #1E2430;
+      --raven: #6B7FFF;
+      --danger: #FF4444;
+      --safe: #44FF88;
+      --text: #E8ECF4;
+      --dim: #8892A4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--void);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      padding: 40px 20px 80px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 30px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--raven), var(--safe));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub { color: var(--dim); font-size: 0.9rem; margin-top: 8px; }
+    h2 {
+      font-size: 1.15rem;
+      margin: 30px 0 10px;
+      color: #fff;
+    }
+    h2::before { content: "◈ "; color: var(--raven); }
+    p, li { color: var(--text); margin-bottom: 10px; }
+    li { margin-left: 22px; }
+    strong { color: #fff; }
+    a { color: var(--safe); }
+    code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.9em;
+    }
+    .highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--raven);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+    .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .badge {
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--safe);
+      background: rgba(68,255,136,0.1);
+      border: 1px solid rgba(68,255,136,0.35);
+      border-radius: 4px;
+      padding: 4px 10px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--dim);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🐦 Muninn — Privacy Policy</h1>
+      <div class="sub">Effective date: 13 July 2026</div>
+    </header>
+
+    <div class="highlight">
+      <strong>The short version:</strong> Muninn has two tiers. The <strong>free tier</strong>
+      reads the email you currently have open in Gmail and checks it for phishing and scam
+      patterns entirely on your own device — it makes no network requests at all. The
+      <strong>optional Premium tier</strong> adds a "Deep Scan" button you can tap on any
+      flagged email to get a more accurate, AI-written verdict; tapping it sends <em>that one
+      email</em> to Muninn's server to be analysed. Nothing is ever sold, and nothing leaves
+      your device unless you explicitly tap Deep Scan.
+    </div>
+
+    <div class="badge-row">
+      <span class="badge">Free tier: zero network requests</span>
+      <span class="badge">Premium: opt-in, per-email only</span>
+      <span class="badge">No ads</span>
+      <span class="badge">No analytics/tracking</span>
+      <span class="badge">No data sold, ever</span>
+    </div>
+
+    <h2>What Muninn reads</h2>
+    <p>When you open an email in Gmail, Muninn's content script reads that email's
+    <strong>subject line, sender address, and body text</strong> directly from the page you're
+    already viewing. This only happens on <code>mail.google.com</code> — Muninn has no access
+    to any other website you visit.</p>
+
+    <h2>Free tier: on-device analysis</h2>
+    <p>By default, everything happens <strong>on your device, in your browser</strong>, using a
+    rule-based scam-detection engine bundled inside the extension itself. Muninn checks the
+    sender's domain against a local list of known brands, looks for phishing language patterns,
+    and matches against a local library of known scam types. <strong>None of this analysis is
+    sent anywhere</strong> — the free tier makes no network requests at all. This is the default
+    for every user and never changes unless you buy Premium and explicitly tap Deep Scan.</p>
+
+    <h2>Premium tier: AI Deep Scan (optional)</h2>
+    <p>Premium is a one-time purchase that unlocks a "🔍 Deep Scan (AI)" button on flagged
+    emails. This is <strong>never automatic</strong> — Muninn only sends an email off your device
+    when you personally tap that button on that specific email. When you do:</p>
+    <ul>
+      <li>The email's subject, sender address, and body text, plus your license key, are sent to
+      Muninn's server over an encrypted connection.</li>
+      <li>The server forwards that content to Anthropic's Claude API to generate a plain-language
+      verdict, and returns the result to your browser.</li>
+      <li>If the verdict is anything other than "safe," the sending domain, any brand it
+      impersonates, the verdict, and a short snippet of the subject line are stored on Muninn's
+      server — <strong>not the full email body, and not your email address</strong> — so a scam
+      caught for one Premium user is instantly recognised for every other Premium user. This is
+      the same "It Never Forgets" memory the free tier already keeps locally, extended across
+      users for the paid tier.</li>
+      <li>Each license key has a monthly Deep Scan allowance. Checking your remaining allowance
+      (from the extension popup) sends only the license key, never email content.</li>
+    </ul>
+    <p>If you never buy Premium, or never tap Deep Scan, none of the above ever happens — you get
+    the exact same on-device-only behaviour described above.</p>
+
+    <h2>Payments</h2>
+    <p>Premium purchases are processed by <strong>Paystack</strong>, a third-party payment
+    processor. Muninn never sees, handles, or stores your card details — Paystack collects those
+    directly. Muninn's server receives only the email address you paid with and the payment
+    confirmation, which it uses to issue and email your license key.</p>
+
+    <h2>What Muninn stores, and where</h2>
+    <p><strong>On your device</strong> (<code>chrome.storage.local</code>, never a remote
+    database), for every user regardless of tier:</p>
+    <ul>
+      <li><strong>Local threat memory:</strong> a fingerprint (not the email itself) of scam
+      campaigns Muninn has flagged before, so it recognizes repeats instantly.</li>
+      <li><strong>Your "Not a scam" choices:</strong> if you tell Muninn a sender is trusted,
+      it remembers that sender so it stops flagging them.</li>
+      <li><strong>Your license key</strong>, if you've bought Premium — used only to check your
+      remaining monthly Deep Scan allowance and to authorise Deep Scan requests.</li>
+    </ul>
+    <p>This data lives only in your local browser profile and is deleted if you remove the
+    extension. <strong>On Muninn's server</strong>, only if you use Premium's Deep Scan:</p>
+    <ul>
+      <li>Your license record — the email address you paid with, your license key, and how many
+      Deep Scans you've used this month. No card or banking details are ever stored here.</li>
+      <li>The shared threat memory described above (sending domain, impersonated brand, verdict,
+      and a short subject-line snippet) for any Deep Scan that comes back as anything other than
+      "safe."</li>
+    </ul>
+
+    <h2>Third parties</h2>
+    <p>Muninn contains <strong>no advertising networks, no analytics SDKs, and no third-party
+    trackers</strong> of any kind. We do not use your data to serve you ads — personalized,
+    retargeted, or otherwise — because we don't collect it in the first place. The only
+    third parties involved are <strong>Paystack</strong> (payment processing) and
+    <strong>Anthropic</strong> (the AI model behind Deep Scan), and only when you use Premium.</p>
+
+    <h2>Human access</h2>
+    <p>Free-tier analysis happens entirely on your device — no one, including us, can read those
+    emails. Premium Deep Scans pass through Muninn's server on their way to Anthropic's API;
+    Muninn's developer can technically access server logs and license records, but there's no
+    routine human review of Deep Scan content, and the shared threat memory never stores the full
+    email body.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Muninn does not knowingly collect personal information from anyone, of any age. Free-tier
+    use never transmits or stores personal information off-device at all. Premium use transmits
+    only what's described above (a license email address, and email content only for the specific
+    message you choose to Deep Scan).</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the updated version will be posted at this same URL with a
+    revised effective date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy? Email
+    <a href="mailto:wgreen113@gmail.com">wgreen113@gmail.com</a>.</p>
+
+    <footer>
+      Muninn — "It Never Forgets" &nbsp;•&nbsp; Built in Johannesburg, South Africa
+    </footer>
+  </div>
+</body>
+</html>
